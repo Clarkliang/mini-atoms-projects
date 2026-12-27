@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./app.js"></script>
+</head><body>
+<main class="app" aria-label="纸间阅读进度应用">
+  <section class="card">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 360 220" role="img" aria-label="书堆和枝叶插画">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0%" stop-color="#f5e8cf" />
+            <stop offset="100%" stop-color="#e7d1aa" />
+          </linearGradient>
+        </defs>
+        <path d="M40 150c36-22 70-22 106 0 36-22 70-22 106 0 22 12 40 10 56 0" fill="none" stroke="#355646" stroke-width="4" stroke-linecap="round"/>
+        <path d="M120 70c20 10 34 24 42 43" fill="none" stroke="#355646" stroke-width="4" stroke-linecap="round"/>
+        <path d="M150 72c-4 16-2 31 8 44" fill="none" stroke="#355646" stroke-width="4" stroke-linecap="round"/>
+        <path d="M140 82c10 2 18 7 25 16" fill="none" stroke="#d97a2b" stroke-width="3" stroke-linecap="round"/>
+        <rect x="72" y="116" width="102" height="22" rx="6" fill="#b56a3c" transform="rotate(-6 72 116)"/>
+        <rect x="92" y="98" width="116" height="26" rx="6" fill="#f7e5bf" stroke="#d2bf96" stroke-width="2" transform="rotate(2 92 98)"/>
+        <rect x="88" y="78" width="112" height="24" rx="6" fill="url(#g1)" stroke="#d2bf96" stroke-width="2" transform="rotate(-4 88 78)"/>
+        <rect x="158" y="123" width="96" height="22" rx="6" fill="#2f4f40" transform="rotate(8 158 123)"/>
+        <rect x="176" y="104" width="104" height="24" rx="6" fill="#d97a2b" transform="rotate(3 176 104)"/>
+        <circle cx="278" cy="54" r="18" fill="#d97a2b" opacity="0.25"/>
+        <circle cx="292" cy="54" r="10" fill="#355646" opacity="0.22"/>
+      </svg>
+    </div>
+    <h1>纸间</h1>
+    <p class="subtitle">每日读书进度，轻轻记下一页一页的前行。</p>
+
+    <div class="goal-switch" role="group" aria-label="每日目标切换">
+      <button id="goal20" type="button" class="chip">20 页</button>
+      <button id="goal30" type="button" class="chip is-active" aria-pressed="true">30 页</button>
+      <button id="goal50" type="button" class="chip">50 页</button>
+    </div>
+
+    <div class="meter" aria-label="阅读进度">
+      <div class="stat"><span>已读</span><strong id="count">0</strong><span id="goalLabel">页 / 30 页</span></div>
+      <div class="stat"><span>进度</span><strong id="percent">0%</strong></div>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <p id="status" class="status">还在第一页，慢慢来。</p>
+    </div>
+
+    <div class="actions">
+      <button id="add" type="button">读了 5 页</button>
+      <button id="undo" type="button" class="ghost">撤销</button>
+    </div>
+  </section>
+</main>
+</body></html>
