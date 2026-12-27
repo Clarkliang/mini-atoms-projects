@@ -2,17 +2,20 @@
 
 **[应用广场](https://clarkliang.github.io/mini-atoms-projects/)** · **[线上工作台](https://clarkliang.github.io/mini-atoms/)** · [平台源码与设计](https://github.com/Clarkliang/mini-atoms#概要设计)
 
-这里收录了用 Mini Atoms 生成并公开发布的网页应用。点击应用名称即可体验，无需登录、安装依赖或配置模型密钥。每个应用都提供源码，可以下载到本地运行，也可以导回工作台继续修改。
+这里收录了用 Mini Atoms 生成并公开发布的网页应用。点击名称即可试用，无需登录或配置模型密钥。你也可以下载源码在本地运行，或导回工作台继续修改。
 
 ## 应用示例
 
-| 在线应用 | 试一试 | 项目文件 |
-| --- | --- | --- |
-| [饮水打卡](https://clarkliang.github.io/mini-atoms-projects/71327298-4610-4c3f-bb49-e911470ea0c8/) | 将目标设为 6 杯，记录 3 杯，再把目标改为 10 杯，观察水位变化 | [源码](projects/71327298-4610-4c3f-bb49-e911470ea0c8/) |
-| [旅行规划应用](https://clarkliang.github.io/mini-atoms-projects/d33599d8-5a2f-4cf3-95ed-586ca390a4b3/) | 添加两段行程，切换每日安排，查看总预算 | [源码](projects/d33599d8-5a2f-4cf3-95ed-586ca390a4b3/) |
-| [纸间](https://clarkliang.github.io/mini-atoms-projects/1c352053-bfdd-4d20-8c0d-cb6463399216/) | 设定阅读目标，记录已读页数，再撤销一次 | [源码](projects/1c352053-bfdd-4d20-8c0d-cb6463399216/) |
-| [奶茶果茶咖啡下单站](https://clarkliang.github.io/mini-atoms-projects/7da249c2-c57d-4e7b-ad22-eb43fea97190/) | 筛选饮品，加入购物车，调整数量查看总价 | [源码](projects/7da249c2-c57d-4e7b-ad22-eb43fea97190/) |
-| [哆啦A梦主题介绍页](https://clarkliang.github.io/mini-atoms-projects/da8ba2e3-b93b-4ebe-91c5-fa06fb222ed1/) | 点击「换一个道具」，查看不同道具的用途 | [源码](projects/da8ba2e3-b93b-4ebe-91c5-fa06fb222ed1/) |
+- **[饮水打卡](https://clarkliang.github.io/mini-atoms-projects/71327298-4610-4c3f-bb49-e911470ea0c8/)** · [查看源码](projects/71327298-4610-4c3f-bb49-e911470ea0c8/)<br>
+  目标设为 6 杯，记录 3 杯后改为 10 杯，水位会从 50% 降到 30%。
+- **[旅行规划应用](https://clarkliang.github.io/mini-atoms-projects/d33599d8-5a2f-4cf3-95ed-586ca390a4b3/)** · [查看源码](projects/d33599d8-5a2f-4cf3-95ed-586ca390a4b3/)<br>
+  添加两段行程，切换每日安排，查看总预算。
+- **[纸间](https://clarkliang.github.io/mini-atoms-projects/1c352053-bfdd-4d20-8c0d-cb6463399216/)** · [查看源码](projects/1c352053-bfdd-4d20-8c0d-cb6463399216/)<br>
+  设定阅读目标，记录已读页数，再撤销一次。
+- **[奶茶果茶咖啡下单站](https://clarkliang.github.io/mini-atoms-projects/7da249c2-c57d-4e7b-ad22-eb43fea97190/)** · [查看源码](projects/7da249c2-c57d-4e7b-ad22-eb43fea97190/)<br>
+  筛选饮品，加入购物车，调整数量查看总价。下单仅作演示，请使用测试数据。
+- **[哆啦A梦主题介绍页](https://clarkliang.github.io/mini-atoms-projects/da8ba2e3-b93b-4ebe-91c5-fa06fb222ed1/)** · [查看源码](projects/da8ba2e3-b93b-4ebe-91c5-fa06fb222ed1/)<br>
+  点击「换一个道具」，查看不同道具的用途。
 
 完整列表见[应用广场](https://clarkliang.github.io/mini-atoms-projects/)。每次发布后，广场会自动更新。按 `/` 可聚焦搜索框，输入名称、简介中的关键词或项目 ID 即可查找应用。
 
