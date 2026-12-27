@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./app.js"></script>
+</head><body>
+<main class="app-shell">
+  <section class="hero card">
+    <div class="hero-copy">
+      <p class="eyebrow">Daily Focus</p>
+      <h1>清爽的每日待办清单</h1>
+      <p class="subcopy">快速记录今天要做的事，随手编辑、完成、筛选，并查看当天进度。</p>
+    </div>
+    <div class="hero-stats" aria-label="今日完成进度">
+      <div class="progress-panel" aria-hidden="true">
+        <div class="progress-topline">
+          <strong id="progressPercent">0%</strong>
+          <span>完成</span>
+        </div>
+        <div class="progress-track" role="presentation">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-caption">今天的任务完成比例</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><span id="totalCount">0</span><small>总计</small></div>
+        <div class="stat"><span id="doneCount">0</span><small>已完成</small></div>
+        <div class="stat"><span id="leftCount">0</span><small>待处理</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card composer" aria-labelledby="composerTitle">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">添加任务</p>
+        <h2 id="composerTitle">今天要完成什么？</h2>
+      </div>
+    </div>
+    <form id="taskForm" novalidate>
+      <label class="field">
+        <span>任务内容</span>
+        <input id="taskInput" type="text" maxlength="60" placeholder="例如：整理收件箱、运动 30 分钟" autocomplete="off" />
+      </label>
+      <div class="form-row">
+        <button type="submit" class="primary-btn">添加任务</button>
+        <p id="formHint" class="hint" aria-live="polite">支持 1 到 60 个字符。</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="card list-panel" aria-labelledby="listTitle">
+    <div class="section-head stacked-sm">
+      <div>
+        <p class="eyebrow">任务列表</p>
+        <h2 id="listTitle">今日待办</h2>
+      </div>
+      <div class="filters" role="tablist" aria-label="筛选任务状态">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">进行中</button>
+        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">已完成</button>
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="empty-illustration" aria-hidden="true">
+        <svg viewBox="0 0 160 120" role="img" aria-label="空状态插图">
+          <rect x="36" y="18" width="88" height="84" rx="16" class="paper"></rect>
+          <path d="M54 46h52M54 62h34M54 78h44" class="line"></path>
+          <circle cx="48" cy="46" r="4" class="dot"></circle>
+          <circle cx="48" cy="62" r="4" class="dot"></circle>
+          <circle cx="48" cy="78" r="4" class="dot"></circle>
+        </svg>
+      </div>
+      <p id="emptyText">还没有任务，先添加一个今天的目标吧。</p>
+    </div>
+
+    <ul id="taskList" class="task-list" aria-live="polite"></ul>
+  </section>
+</main>
+</body></html>
