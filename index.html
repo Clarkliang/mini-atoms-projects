@@ -1,52 +1,203 @@
 <!doctype html>
-<html><head><meta charset="utf-8">
+<!-- mini-atoms-gallery:v1 -->
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="./styles.css">
-<script defer src="./app.js"></script>
-</head><body>
-<main class="app" aria-label="纸间阅读进度应用">
-  <section class="card">
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 360 220" role="img" aria-label="书堆和枝叶插画">
-        <defs>
-          <linearGradient id="g1" x1="0" x2="1">
-            <stop offset="0%" stop-color="#f5e8cf" />
-            <stop offset="100%" stop-color="#e7d1aa" />
-          </linearGradient>
-        </defs>
-        <path d="M40 150c36-22 70-22 106 0 36-22 70-22 106 0 22 12 40 10 56 0" fill="none" stroke="#355646" stroke-width="4" stroke-linecap="round"/>
-        <path d="M120 70c20 10 34 24 42 43" fill="none" stroke="#355646" stroke-width="4" stroke-linecap="round"/>
-        <path d="M150 72c-4 16-2 31 8 44" fill="none" stroke="#355646" stroke-width="4" stroke-linecap="round"/>
-        <path d="M140 82c10 2 18 7 25 16" fill="none" stroke="#d97a2b" stroke-width="3" stroke-linecap="round"/>
-        <rect x="72" y="116" width="102" height="22" rx="6" fill="#b56a3c" transform="rotate(-6 72 116)"/>
-        <rect x="92" y="98" width="116" height="26" rx="6" fill="#f7e5bf" stroke="#d2bf96" stroke-width="2" transform="rotate(2 92 98)"/>
-        <rect x="88" y="78" width="112" height="24" rx="6" fill="url(#g1)" stroke="#d2bf96" stroke-width="2" transform="rotate(-4 88 78)"/>
-        <rect x="158" y="123" width="96" height="22" rx="6" fill="#2f4f40" transform="rotate(8 158 123)"/>
-        <rect x="176" y="104" width="104" height="24" rx="6" fill="#d97a2b" transform="rotate(3 176 104)"/>
-        <circle cx="278" cy="54" r="18" fill="#d97a2b" opacity="0.25"/>
-        <circle cx="292" cy="54" r="10" fill="#355646" opacity="0.22"/>
-      </svg>
-    </div>
-    <h1>纸间</h1>
-    <p class="subtitle">每日读书进度，轻轻记下一页一页的前行。</p>
-
-    <div class="goal-switch" role="group" aria-label="每日目标切换">
-      <button id="goal20" type="button" class="chip">20 页</button>
-      <button id="goal30" type="button" class="chip is-active" aria-pressed="true">30 页</button>
-      <button id="goal50" type="button" class="chip">50 页</button>
-    </div>
-
-    <div class="meter" aria-label="阅读进度">
-      <div class="stat"><span>已读</span><strong id="count">0</strong><span id="goalLabel">页 / 30 页</span></div>
-      <div class="stat"><span>进度</span><strong id="percent">0%</strong></div>
-      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
-      <p id="status" class="status">还在第一页，慢慢来。</p>
-    </div>
-
-    <div class="actions">
-      <button id="add" type="button">读了 5 页</button>
-      <button id="undo" type="button" class="ghost">撤销</button>
-    </div>
-  </section>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>应用广场 · Mini Atoms</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23182323%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2214.8%22%20ry%3D%226%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2214.8%22%20ry%3D%226%22%20transform%3D%22rotate(60%2020%2020)%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2214.8%22%20ry%3D%226%22%20transform%3D%22rotate(120%2020%2020)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#192827;background:#f8f9f6}
+body,h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.art{position:absolute;overflow:hidden}
+.wrap{width:min(1080px,89%);margin:auto}
+header{border-bottom:1px solid #e2e6e1}
+nav,.brand,.repo,.heading,h1,label,.info,.open,footer{display:flex;align-items:center}
+nav,.heading,.info,footer{justify-content:space-between}
+nav{height:82px}
+.brand{gap:12px;font-size:21px;letter-spacing:-.8px;font-weight:700}
+.repo{gap:7px;color:#52605e;font-size:14px;font-weight:500}
+.repo svg:last-child{width:16px;height:16px}
+.repo:hover{text-decoration:underline;text-underline-offset:4px}
+.heading{margin:57px 0 29px;gap:20px;flex-wrap:wrap}
+h1{font-size:36px;letter-spacing:-1.6px;line-height:1.35;gap:14px;font-weight:700}
+#count{background:#e7ece6;color:#52615b;border-radius:10px;font-size:16px;line-height:30px;text-align:center;padding:0 10px;min-width:30px;letter-spacing:0;font-weight:600}
+label{width:294px;max-width:100%;gap:10px;background:#fff;color:#7c8683;padding:0 13px 0 15px;height:44px;border:1px solid #dfe4de;border-radius:13px;box-shadow:0 2px 3px #18292703}
+label:focus-within{border-color:#708e85;box-shadow:0 0 0 3px #dceae3}
+input{flex:1;font-size:14px;border:0;outline:0;min-width:0;color:#192827;background:transparent}
+input::placeholder{color:#87908c}
+kbd{font-family:inherit;font-size:13px;line-height:20px;border:1px solid #e2e7e1;min-width:21px;text-align:center;border-radius:5px;background:#f8f9f6}
+input:not(:placeholder-shown)+kbd{display:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{display:flex;flex-direction:column;min-width:0;border-radius:21px;background:white;overflow:hidden;box-shadow:0 4px 11px #19252306,0 1px 3px #19252306;border:1px solid #e1e5df;transition:box-shadow .22s,transform .22s}
+.cover{overflow:hidden}
+.cover svg{display:block;width:100%;height:auto;transition:transform .35s}
+.info{flex:1;align-items:flex-start;padding:23px 24px 27px;gap:17px}
+.info>div{min-width:0}
+h2,p{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+h2{font-size:22px;line-height:1.45;letter-spacing:-.4px}
+p{margin-top:5px;color:#68736f;font-size:14px;line-height:1.7}
+.open{flex:none;justify-content:center;width:39px;height:39px;margin-top:2px;border:1px solid #e5e8e2;border-radius:50%;transition:background .18s,color .18s}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #19252310,0 3px 5px #19252305}.card:hover .cover svg{transform:scale(1.025)}.card:hover .open{background:#192827;color:white}}
+a:focus-visible,button:focus-visible{outline:3px solid #36816e;outline-offset:4px}
+#empty{text-align:center;padding:72px 10px;color:#596761}
+button{display:block;margin:14px auto;background:white;padding:7px 16px;border-radius:10px;border:1px solid #dbe2da;font-size:14px;cursor:pointer}
+footer{margin-top:60px;padding:22px 0 35px;border-top:1px solid #e1e6df;color:#74817c;font-size:13px}
+footer a:hover{text-decoration:underline}
+@media(min-width:960px){.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.many .info{padding:18px 20px 23px;gap:10px}.many h2{font-size:20px}}
+@media(max-width:800px){.grid{gap:18px}.info{padding:17px 17px 21px;gap:9px}.info p{font-size:13px}h2{font-size:20px}}
+@media(max-width:680px){.wrap{width:90%}nav{height:66px}.brand{font-size:18px;gap:9px}.brand svg{width:31px}.repo{font-size:13px;gap:5px}.heading{margin:29px 0 19px;gap:17px}h1{font-size:28px;gap:10px}#count{font-size:14px;line-height:24px;min-width:24px;padding:0 7px;border-radius:7px}label{width:100%}kbd{display:none}input{font-size:16px}.grid{grid-template-columns:minmax(0,1fr)}.card{border-radius:17px}.open{width:34px;height:34px}footer{margin-top:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><svg class="art" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9bdae2"/><stop offset="1" stop-color="#ffefc4"/></linearGradient>
+    <linearGradient id="paper" x1="0" x2="1" y1=".7" y2=".2"><stop stop-color="#ffd59f"/><stop offset="1" stop-color="#fff0cb"/></linearGradient>
+    <path id="fir" d="M0 -88 -16 -53 -8 -55 -24 -30 -13 -33 -30 -4 -4 -7V2H4V-6L29 -3 13 -31 23 -29 8 -55 15 -52Z"/>
+    <path id="star" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13"/>
+    <g id="branch" fill="#387965">
+      <path d="M0 0Q8-49-53-115" stroke="#315d50" stroke-width="3" fill="none"/>
+      <path d="M-3-24Q-51-29-49-63Q-13-60-3-24M-19-66Q-52-59-67-89Q-33-94-19-66M-36-94Q-73-107-63-136Q-35-126-36-94"/>
+      <path d="M-3-32Q-12-75 15-86Q22-54-3-32M-25-75Q-39-105-17-126Q-2-101-25-75" fill="#66935e"/>
+    </g>
+    <symbol id="travel" viewBox="0 0 600 280">
+      <path fill="url(#sky)" d="M0 0h600v280H0z"/>
+      <circle cx="385" cy="85" r="49" fill="#fff6c4"/><circle cx="385" cy="85" r="39" fill="#ffd27a"/>
+      <path fill="#fffbeb" d="M15 63q4-12 26-10q19-28 47-5q18-11 32 7q23-4 31 8ZM443 44q6-8 19-6q13-19 33-3q14-3 23 9Z"/>
+      <path d="m0 160 88-67 42 25 102-82 62 52 20-10 77 60 77-56 64 38 68-39v137H0Z" fill="#7badb2"/>
+      <path d="m232 36 62 52 20-10 77 60 77-56 64 38 68-39v120H137Z" fill="#55969f"/>
+      <path d="m169 87 63-51 62 52 20-10 36 28-36-13-17 11-37-21 3 11-29-26-10 20-8-13-34 24 8-16ZM419 118l49-36 38 23-36-9-7 14-7-6Z" fill="#fffae5"/>
+      <path fill="#3c8083" d="m0 77 39 22 33-4 73 45 87-20 42 18 36-4 65 26 125-38 100-36v120H0z"/>
+      <path fill="#1d6369" d="M0 126q125 3 214 46l86 7 98-19 74-25 128-19v89H0z"/>
+      <path fill="#70bec2" d="M0 177h600v103H0z"/>
+      <path d="M311 185h103m-86 6h60m-45 8h63m-75 11h36m-185-8h57m-24 8h52" stroke="#ffe9ab" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 148 110 174 230 185 268 207 0 233ZM600 142 425 185 407 200 600 236Z" fill="#285f5e"/>
+      <g fill="#174e50"><use href="#fir" transform="translate(10 201) scale(0.45)"/><use href="#fir" transform="translate(30 207) scale(0.41)"/><use href="#fir" transform="translate(50 210) scale(0.31)"/><use href="#fir" transform="translate(70 211) scale(0.21)"/><use href="#fir" transform="translate(90 209) scale(0.19)"/><use href="#fir" transform="translate(110 207) scale(0.26)"/><use href="#fir" transform="translate(130 206) scale(0.36)"/><use href="#fir" transform="translate(150 209) scale(0.44)"/><use href="#fir" transform="translate(170 216) scale(0.44)"/><use href="#fir" transform="translate(190 224) scale(0.36)"/><use href="#fir" transform="translate(210 233) scale(0.25)"/><use href="#fir" transform="translate(230 239) scale(0.19)"/><use href="#fir" transform="translate(250 241) scale(0.22)"/><use href="#fir" transform="translate(270 239) scale(0.31)"/><use href="#fir" transform="translate(290 235) scale(0.41)"/><use href="#fir" transform="translate(310 232) scale(0.45)"/><use href="#fir" transform="translate(330 231) scale(0.40)"/><use href="#fir" transform="translate(350 233) scale(0.30)"/><use href="#fir" transform="translate(370 237) scale(0.21)"/><use href="#fir" transform="translate(390 240) scale(0.19)"/><use href="#fir" transform="translate(410 240) scale(0.26)"/><use href="#fir" transform="translate(430 236) scale(0.37)"/><use href="#fir" transform="translate(450 228) scale(0.44)"/><use href="#fir" transform="translate(470 219) scale(0.44)"/><use href="#fir" transform="translate(490 211) scale(0.35)"/><use href="#fir" transform="translate(510 207) scale(0.25)"/><use href="#fir" transform="translate(530 206) scale(0.19)"/><use href="#fir" transform="translate(550 208) scale(0.22)"/><use href="#fir" transform="translate(570 211) scale(0.31)"/><use href="#fir" transform="translate(590 211) scale(0.41)"/></g>
+      <path d="M0 227H600V280H0Z" fill="#20494b"/>
+      <g fill="#d4ab79"><path transform="translate(-20 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/><path transform="translate(52 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/><path transform="translate(124 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/><path transform="translate(196 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/><path transform="translate(268 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/><path transform="translate(340 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/><path transform="translate(412 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/><path transform="translate(484 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/><path transform="translate(556 234)" d="M0 0h72v46H62V30a26 26 0 0 0-52 0v16H0Z"/></g>
+      <path d="M0 232H600" stroke="#183e40" stroke-width="7"/>
+      <g transform="translate(184 191)"><path d="M0 8h233q20 1 35 21l-5 8H0Z" fill="#c04935"/>
+      <path d="M1 5h228q19 1 29 14H0Z" fill="#fff2cb"/>
+      <path d="M1 21h262" stroke="#ffd87c" stroke-width="4"/>
+      <path d="M0 5h229q14 1 22 8" stroke="#264d51" stroke-width="4" fill="none"/>
+      <rect x="6" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="21" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="36" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="51" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="66" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="81" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="96" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="111" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="126" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="141" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="156" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="171" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="186" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="201" y="10" width="10" height="9" rx="1.5" fill="#26545d"/><rect x="216" y="10" width="10" height="9" rx="1.5" fill="#26545d"/>
+      <path d="M231 10h11l10 9h-21ZM77 4h5v33h-5ZM156 4h5v33h-5Z" fill="#203f46"/>
+      <circle cx="261" cy="29" r="3" fill="#ffdd7c"/></g>
+      <g fill="#143f42"><use href="#fir" transform="translate(60 287) scale(1.95)"/><use href="#fir" transform="translate(113 285) scale(1.27)"/><use href="#fir" transform="translate(545 286) scale(1.8)"/><use href="#fir" transform="translate(489 282) scale(.85)"/></g>
+      <path d="M290 38q10 0 14 6q1-7 11-9m2-13q7 0 9 5q1-6 9-7M120 83q7 0 10 5q2-6 9-7" stroke="#335b62" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="reading" viewBox="0 0 600 280">
+      <path fill="url(#paper)" d="M0 0h600v280H0z"/>
+      <circle cx="292" cy="151" r="128" fill="#fff1ca"/>
+      <path d="M0 224Q252 187 600 214V280H0Z" fill="#eeb16d"/>
+      <path d="M0 235Q327 214 600 259V280H0Z" fill="#e49b62"/>
+      <ellipse cx="321" cy="230" rx="211" ry="14" fill="#ab5634" opacity=".32"/>
+      <use href="#branch" transform="translate(182 226) rotate(-10) scale(1.1)"/>
+      <use href="#branch" transform="translate(422 204) scale(-1.18 1.18) rotate(-8)"/>
+      <g transform="translate(162 190) rotate(-3 126.5 18)">
+      <path fill="#33786b" d="M10 1 42 -11H279L253 4Z"/>
+      <path fill="#224e49" d="M253 0H16Q-3 0 0 19Q1 34 16 34H253l27 -13V-11Z"/>
+      <path fill="#fff0ca" d="M253 4l26 -12v25l-26 12h-60V4Z"/>
+      <path fill="#e5bd8a" d="M253 4l26 -12v25l-26 12Z"/>
+      <path stroke="#c49668" stroke-width="1.4" d="M196 10h57m-57 6h57m-57 6h57" opacity=".6"/>
+      <rect x="5" y="2" width="200" height="29" rx="9" fill="#224e49"/>
+      <path d="M20 3v28m7 0V3m154 0v28" stroke="#e9bd65" stroke-width="2.4"/>
+      <path d="M55 14h108M69 21h79" stroke="#e9bd65" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M9 5h185" stroke="white" opacity=".22" stroke-width="3"/>
+    </g><g transform="translate(186 148) rotate(2 111 18)">
+      <path fill="#f48148" d="M10 1 42 -11H248L222 4Z"/>
+      <path fill="#cd5635" d="M222 0H16Q-3 0 0 19Q1 37 16 37H222l27 -13V-11Z"/>
+      <path fill="#fff0ca" d="M222 4l26 -12v25l-26 12h-60V4Z"/>
+      <path fill="#e5bd8a" d="M222 4l26 -12v25l-26 12Z"/>
+      <path stroke="#c49668" stroke-width="1.4" d="M165 10h57m-57 6h57m-57 6h57" opacity=".6"/>
+      <rect x="5" y="2" width="169" height="32" rx="9" fill="#cd5635"/>
+      <path d="M20 3v31m7 0V3m123 0v31" stroke="#ffdb93" stroke-width="2.4"/>
+      <path d="M55 14h77M69 21h48" stroke="#ffdb93" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M9 5h154" stroke="white" opacity=".22" stroke-width="3"/>
+    </g><g transform="translate(171 109) rotate(-6 100 18)">
+      <path fill="#39678c" d="M10 1 42 -11H226L200 4Z"/>
+      <path fill="#214364" d="M200 0H16Q-3 0 0 19Q1 34 16 34H200l27 -13V-11Z"/>
+      <path fill="#fff0ca" d="M200 4l26 -12v25l-26 12h-60V4Z"/>
+      <path fill="#e5bd8a" d="M200 4l26 -12v25l-26 12Z"/>
+      <path stroke="#c49668" stroke-width="1.4" d="M143 10h57m-57 6h57m-57 6h57" opacity=".6"/>
+      <rect x="5" y="2" width="147" height="29" rx="9" fill="#214364"/>
+      <path d="M20 3v28m7 0V3m101 0v28" stroke="#f9c979" stroke-width="2.4"/>
+      <path d="M55 14h55M69 21h26" stroke="#f9c979" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M9 5h132" stroke="white" opacity=".22" stroke-width="3"/>
+    </g>
+      <path d="M330 151h16v38l-8-6-8 6Z" fill="#f8c753"/>
+      <g transform="translate(387 164)">
+        <path d="M57 12q43-16 35 12Q89 45 61 43" fill="none" stroke="#fff9df" stroke-width="10"/>
+        <path d="M0 0h74L69 53Q68 67 38 67T5 53Z" fill="#fff8dd"/>
+        <path d="M51 4h23l-5 49q-1 12-28 14Z" fill="#f2d39f"/>
+        <ellipse cx="37" cy="0" rx="37" ry="9" fill="#fffbea"/><ellipse cx="37" cy="1" rx="31" ry="6" fill="#955735"/>
+        <use href="#star" transform="translate(31 35) scale(1.15)" fill="#d46133"/>
+        <path d="M29 -19c-24-24 24-26 4-54m12 52c-12-17 13-21 6-37" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </g>
+      <g fill="#c37c2f"><use href="#star" x="151" y="69"/><use href="#star" x="361" y="48"/><use href="#star" x="527" y="158"/></g>
+      <g fill="#fffbea"><use href="#star" x="81" y="155"/><use href="#star" x="280" y="53"/><use href="#star" x="485" y="49"/></g>
+      <path d="M167 250l133-9 24 4-23 6-133 10Z" fill="#f4cb51"/><path d="m167 250 15-1 1 11-15 1Z" fill="#a63b2f"/><path d="m300 241 24 4-23 6Z" fill="#fae3b5"/>
+    </symbol>
+    <symbol id="studio" viewBox="0 0 600 280">
+      <path fill="var(--paper)" d="M0 0h600v280H0z"/>
+      <circle cx="300" cy="140" r="125" fill="#fff" opacity=".34"/>
+      <g transform="rotate(-9 300 140)">
+        <rect x="180" y="66" width="244" height="162" rx="20" fill="var(--ink)" opacity=".27"/>
+        <rect x="178" y="53" width="244" height="162" rx="20" fill="#fffdf8"/>
+        <path d="M178 88h244" stroke="var(--paper)" stroke-width="3"/>
+        <path d="M196 70h32" stroke="var(--ink)" stroke-dasharray=".1 12" stroke-width="7" stroke-linecap="round"/>
+        <rect x="197" y="109" width="69" height="86" rx="11" fill="var(--paper)"/>
+        <path d="M286 119h90m-90 19h108m-108 19h68" stroke="var(--ink)" opacity=".5" stroke-width="7" stroke-linecap="round"/>
+        <path d="M397 210l-5-55 48 29-23 4Z" stroke="var(--ink)" fill="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+      </g>
+      <g fill="var(--ink)"><use href="#star" x="120" y="106"/><use href="#star" x="464" y="181"/><use href="#star" x="389" y="51"/></g>
+    </symbol>
+  </defs></svg>
+<header><nav class="wrap"><a class="brand" href="./"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#182323"/><g fill="none" stroke="white" stroke-width="2.1"><ellipse cx="20" cy="20" rx="14.8" ry="6"/><ellipse cx="20" cy="20" rx="14.8" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="14.8" ry="6" transform="rotate(120 20 20)"/></g><circle cx="20" cy="20" r="2.5" fill="#fff"/></svg>Mini Atoms</a>
+<a class="repo" href="https://github.com/Clarkliang/mini-atoms-projects" target="_blank" rel="noreferrer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>应用源码<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></nav></header>
+<main class="wrap">
+  <div class="heading"><h1>应用广场<span id="count" aria-live="polite">2</span></h1>
+  <label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+  <input type="search" aria-label="搜索应用" placeholder="搜索应用" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label></div>
+  <div class="grid"><a class="card" data-id="1c352053-bfdd-4d20-8c0d-cb6463399216" href="./1c352053-bfdd-4d20-8c0d-cb6463399216/">
+    <div class="cover"><svg aria-hidden="true" viewBox="0 0 600 280" style="--paper:#c1ead4;--ink:#247967"><use href="#reading"/></svg></div>
+    <div class="info"><div><h2>纸间</h2><p>每日读书进度，轻轻记下一页一页的前行。</p></div><span class="open"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+  </a>
+<a class="card" data-id="d33599d8-5a2f-4cf3-95ed-586ca390a4b3" href="./d33599d8-5a2f-4cf3-95ed-586ca390a4b3/">
+    <div class="cover"><svg aria-hidden="true" viewBox="0 0 600 280" style="--paper:#c6e0ff;--ink:#325787"><use href="#travel"/></svg></div>
+    <div class="info"><div><h2>旅行规划应用</h2><p>快速创建行程、筛选目的地、拆分预算，并随时查看每日安排。</p></div><span class="open"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div>
+  </a></div>
+  <section id="empty" hidden>没有找到匹配的应用<button type="button" >清空搜索</button></section>
+  <footer><span>由 Mini Atoms 生成</span><a href="https://github.com/Clarkliang/mini-atoms#readme" target="_blank" rel="noreferrer">了解工作台 ↗</a></footer>
 </main>
-</body></html>
+<script type="application/json" id="catalog">[{"id":"1c352053-bfdd-4d20-8c0d-cb6463399216","title":"纸间","description":"每日读书进度，轻轻记下一页一页的前行。","sha":"dcca71e439e5d7b3d4ca3531a8333831fdf6f9cb"},{"id":"d33599d8-5a2f-4cf3-95ed-586ca390a4b3","title":"旅行规划应用","description":"快速创建行程、筛选目的地、拆分预算，并随时查看每日安排。","sha":"b040891269c86be95d8f3eed4e4942a11b3da5fa"}]</script>
+<script>
+const field = document.querySelector('input')
+const cards = [...document.querySelectorAll('.card')]
+const empty = document.querySelector('#empty')
+const count = document.querySelector('#count')
+function filter() {
+  const query = field.value.trim().toLowerCase()
+  let shown = 0
+  for (const card of cards) {
+    card.hidden = !(card.dataset.id + ' ' + card.textContent).toLowerCase().includes(query)
+    if (!card.hidden) shown++
+  }
+  count.textContent = String(shown)
+  empty.hidden = shown > 0
+}
+function reset() { field.value = ''; filter(); field.focus() }
+document.querySelector('button').addEventListener('click',reset)
+field.addEventListener('input',filter)
+document.addEventListener('keydown',e=>{
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return
+  if (e.key === '/' && e.target !== field) { e.preventDefault(); field.focus() }
+  if (e.key === 'Escape' && e.target === field) reset()
+})
+window.addEventListener('pageshow',filter)
+filter()</script></body></html>
