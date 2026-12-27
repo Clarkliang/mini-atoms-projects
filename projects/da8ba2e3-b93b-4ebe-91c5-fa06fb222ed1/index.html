@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./app.js"></script>
+</head><body>
+<main class="app-shell">
+  <section class="hero card" aria-labelledby="page-title">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 240" role="img" aria-label="哆啦A梦插画" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f5fbff"/>
+            <stop offset="100%" stop-color="#d9efff"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.95)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          </radialGradient>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#2b5c84" flood-opacity="0.18"/>
+          </filter>
+        </defs>
+        <rect width="320" height="240" rx="28" fill="url(#bgGrad)"/>
+        <circle cx="160" cy="104" r="94" fill="url(#glow)" opacity=".65"/>
+        <ellipse cx="160" cy="170" rx="72" ry="18" fill="#86bfe4" opacity=".28"/>
+        <g filter="url(#softShadow)">
+          <circle cx="160" cy="118" r="76" fill="#00a0e9"/>
+          <circle cx="160" cy="130" r="61" fill="#fff"/>
+          <path d="M118 66c-18 18-28 43-28 68 0 45 28 83 70 97-19-11-32-31-35-53-3-18-2-40 3-61 4-18 14-35 31-51-15-5-27-4-41 0Z" fill="rgba(255,255,255,.08)"/>
+          <circle cx="132" cy="87" r="16" fill="#fff"/>
+          <circle cx="188" cy="87" r="16" fill="#fff"/>
+          <circle cx="132" cy="90" r="5.5" fill="#222"/>
+          <circle cx="188" cy="90" r="5.5" fill="#222"/>
+          <circle cx="160" cy="112" r="10" fill="#e43d30" stroke="#fff" stroke-width="2"/>
+          <path d="M136 124c8 10 15 15 24 15s16-5 24-15" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M160 123v41" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="160" cy="167" r="13" fill="#f7d24a" stroke="#222" stroke-width="3"/>
+          <path d="M154 167h12" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M121 147c-15 2-27 8-36 18M121 157c-16 0-30 4-44 11M199 147c15 2 27 8 36 18M199 157c16 0 30 4 44 11" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+          <path d="M96 137c-11 2-21 7-28 14" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+          <path d="M224 137c11 2 21 7 28 14" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+          <path d="M132 146c9 10 21 15 28 15s19-5 28-15" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+          <path d="M140 67c6-12 14-18 20-18s14 6 20 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+        </g>
+        <circle cx="104" cy="58" r="10" fill="#fff" opacity=".82"/>
+        <circle cx="230" cy="54" r="14" fill="#fff" opacity=".82"/>
+        <circle cx="250" cy="90" r="8" fill="#fff" opacity=".82"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">经典动漫角色介绍</p>
+      <h1 id="page-title">哆啦A梦主题介绍页</h1>
+      <p class="lead">这是一只来自22世纪的蓝色机器猫，拥有许多神奇道具，陪伴大雄一起面对生活中的难题与成长挑战。</p>
+      <div class="stats" aria-label="哆啦A梦信息卡">
+        <article class="stat">
+          <span class="stat-value">1970</span>
+          <span class="stat-label">漫画诞生</span>
+        </article>
+        <article class="stat">
+          <span class="stat-value">100+</span>
+          <span class="stat-label">经典道具</span>
+        </article>
+        <article class="stat">
+          <span class="stat-value">温暖</span>
+          <span class="stat-label">作品气质</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <article class="card info-card">
+      <h2>角色简介</h2>
+      <p>哆啦A梦原本是未来世界的猫型机器人，受大雄的后代委托来到现代，帮助大雄改变命运。它没有耳朵，最喜欢铜锣烧，性格善良又有点怕老鼠。</p>
+    </article>
+
+    <article class="card info-card">
+      <h2>代表特点</h2>
+      <ul class="feature-list">
+        <li><strong>百宝袋：</strong>可从四次元口袋中取出各种道具。</li>
+        <li><strong>友情陪伴：</strong>总是在关键时刻支持大雄。</li>
+        <li><strong>幽默温柔：</strong>故事轻松有趣，也充满成长意义。</li>
+      </ul>
+    </article>
+
+    <article class="card info-card wide">
+      <h2>人气原因</h2>
+      <p>哆啦A梦不仅带来奇幻想象，也让观众看到普通人面对挫折时的勇气。它把“如果有一个能帮忙实现愿望的朋友”这种想象变成了充满情感的故事，因此深受不同年龄层喜爱。</p>
+    </article>
+  </section>
+
+  <section class="card badge-panel" aria-labelledby="道具区标题">
+    <div class="panel-header">
+      <h2 id="道具区标题">喜欢的道具</h2>
+      <button class="action-button" id="shuffleBtn" type="button" aria-label="切换展示道具">换一个道具</button>
+    </div>
+    <div class="toolbox" id="toolbox" aria-live="polite"></div>
+  </section>
+</main>
+</body></html>
