@@ -96,6 +96,8 @@ button:active {
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: 1 / 1;
+  touch-action: none;
+  user-select: none;
 }
 
 .board {
@@ -167,6 +169,13 @@ button:active {
   margin: 0;
   padding-left: 18px;
   text-align: left;
+  line-height: 1.5;
+}
+
+.hint {
+  margin: 0;
+  padding: 0 2px;
+  font-size: 14px;
   line-height: 1.5;
 }
 

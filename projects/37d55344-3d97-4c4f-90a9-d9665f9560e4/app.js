@@ -1,4 +1,4 @@
-const { useEffect, useMemo, useState } = React;
+const { useEffect, useMemo, useRef, useState } = React;
 
 const SIZE = 4;
 const START_TILES = 2;
@@ -115,11 +115,24 @@ function getTileStyle(value) {
 
 function App() {
   const [state, setState] = useState(initGame);
+  const boardRef = useRef(null);
+  const touchRef = useRef(null);
   const tileSize = useMemo(() => {
     const w = typeof window !== "undefined" ? window.innerWidth : 520;
     const boardWidth = Math.max(280, Math.min(w - 24, 520));
     return Math.max(56, Math.min(112, Math.floor((boardWidth - 10 * (SIZE + 1)) / SIZE)));
   }, []);
+
+  const applyMove = (direction) => {
+    setState((prev) => {
+      if (prev.gameOver || prev.won) return prev;
+      const result = moveBoard(prev.board, direction);
+      if (!result.moved) return prev;
+      const board = addRandomTile(result.board);
+      const won = board.some((row) => row.some((v) => v >= 2048));
+      return { board, score: prev.score + result.scoreGain, gameOver: !canMove(board), won };
+    });
+  };
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -127,20 +140,41 @@ function App() {
       const direction = directions[event.key];
       if (!direction) return;
       event.preventDefault();
-      setState((prev) => {
-        if (prev.gameOver || prev.won) return prev;
-        const result = moveBoard(prev.board, direction);
-        if (!result.moved) return prev;
-        const board = addRandomTile(result.board);
-        const won = board.some((row) => row.some((v) => v >= 2048));
-        return { board, score: prev.score + result.scoreGain, gameOver: !canMove(board), won };
-      });
+      applyMove(direction);
     };
     window.addEventListener("keydown", handleKeyDown, { passive: false });
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const restart = () => setState(initGame());
+
+  const getDirectionFromPoint = (startX, startY, endX, endY) => {
+    const dx = endX - startX;
+    const dy = endY - startY;
+    if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return null;
+    if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? "right" : "left";
+    return dy > 0 ? "down" : "up";
+  };
+
+  const onPointerDown = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    touchRef.current = { x: event.clientX, y: event.clientY };
+    if (boardRef.current && boardRef.current.setPointerCapture) {
+      try { boardRef.current.setPointerCapture(event.pointerId); } catch (e) {}
+    }
+  };
+
+  const onPointerUp = (event) => {
+    const start = touchRef.current;
+    if (!start) return;
+    const direction = getDirectionFromPoint(start.x, start.y, event.clientX, event.clientY);
+    touchRef.current = null;
+    if (direction) applyMove(direction);
+  };
+
+  const onPointerCancel = () => {
+    touchRef.current = null;
+  };
 
   const boardCells = [];
   for (let r = 0; r < SIZE; r += 1) {
@@ -178,7 +212,15 @@ function App() {
         React.createElement("button", { type: "button", className: "primary-btn", onClick: restart }, "重新开始")
       )
     ),
-    React.createElement("div", { className: "board-wrap", role: "application", "aria-label": "2048 游戏棋盘" },
+    React.createElement("div", {
+      className: "board-wrap",
+      role: "application",
+      "aria-label": "2048 游戏棋盘",
+      ref: boardRef,
+      onPointerDown,
+      onPointerUp,
+      onPointerCancel
+    },
       React.createElement("div", { className: "board" },
         React.createElement("div", { className: "grid-layer" }, boardCells),
         React.createElement("div", { className: "tile-layer" }, tiles)
@@ -192,9 +234,10 @@ function App() {
       ) : null
     ),
     React.createElement("div", { className: "overlay-card" },
-      React.createElement("p", null, "使用方向键移动方块。相同数字会合并，目标是合成 2048。"),
+      React.createElement("p", { className: "hint" }, "支持键盘方向键，也支持在棋盘上滑动操作。向左、右、上、下拖动即可移动方块。"),
       React.createElement("ul", { className: "tips" },
         React.createElement("li", null, "支持键盘方向键操作。"),
+        React.createElement("li", null, "在棋盘区域滑动即可完成同样操作。"),
         React.createElement("li", null, "分数会随着合并自动增加。"),
         React.createElement("li", null, "任何时刻都可重新开始。")
       )
