@@ -239,4 +239,67 @@
       if (!await store.save(data.message)) frame.contentWindow.postMessage({id, type: 'storage-error'}, '*');
     });
     template.replaceWith(frame);
-  })();</script></body></html>
+  })();</script><script data-mini-atoms="metrics">
+(() => {
+  if (location.origin !== "https://clarkliang.github.io" || window !== window.top) return;
+  try {
+    const capture = (function createCapture({ token, host, geoip }        ) {
+  if (navigator.doNotTrack === '1' || (navigator                                                  ).globalPrivacyControl)
+    return null
+  const uuid = () => crypto.randomUUID()
+  const key = 'mini-atoms:analytics:' + token.slice(-10)
+  const local = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)
+  let visitor         = uuid()
+  try {
+    // 随机浏览器标识每 30 天轮换。禁用存储时回退到当前文档的内存标识。
+    const raw = localStorage.getItem(key) || ''
+    const [id, expires] = raw.split(':')
+    if (/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id) && Number(expires) > Date.now()) visitor = id
+    else localStorage.setItem(key, visitor + ':' + (Date.now() + 30 * 86400000))
+  } catch {}
+  let timer
+  let queue           = []
+  function flush() {
+    clearTimeout(timer)
+    timer = undefined
+    if (!queue.length) return
+    const batch = queue
+    queue = []
+    try {
+      // 断网、被拦截或超额时丢弃，不重试，不经过业务接口或递归上报。
+      void fetch(host + '/batch/', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: token, batch }), credentials: 'omit',
+        referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true,
+      }).catch(() => {})
+    } catch {}
+  }
+  window.addEventListener('pagehide', flush)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flush()
+  })
+  return (event        , page         , fields                          = {}) => {
+    const path = '/' + page
+    queue.push({
+      event, timestamp: new Date().toISOString(),
+      properties: {
+        ...fields, page, environment: local ? 'local' : 'production',
+        distinct_id: visitor, $process_person_profile: false,
+        ...(geoip ? {} : { $geoip_disable: true, $ip: null }),
+        $pathname: path, $current_url: location.origin + path,
+      },
+    })
+    // 卡片是跨文档导航；在浏览器处理链接前发起 keepalive 请求。
+    if (queue.length >= 15 || document.hidden || event === 'gallery_card_click') flush()
+    else timer ??= window.setTimeout(flush, 1000)
+  }
+})({"token":"phc_xvujWivhaoxLtps5Scayfax2oqEQtP8YEkhL7eUM3rDx","host":"https://eu.i.posthog.com","geoip":true});
+    if (!capture) return;
+    const page = 'published_app';
+    capture('$pageview', page);
+    if (page === 'gallery') document.addEventListener('click', event => {
+      if (event.target.closest('a.card')) capture('gallery_card_click', page);
+    });
+  } catch {}
+})();
+</script></body></html>
